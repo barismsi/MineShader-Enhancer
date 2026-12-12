@@ -7,8 +7,15 @@ Adjust subsurface scattering across Minecraft materials from one Blender panel. 
 > [!IMPORTANT]
 > Save a copy first. **Apply Texture Settings** marks materials on the selected meshes. It then updates **every** matching material in the file, including materials on unselected objects. Moving a slider repeats the file-wide update.
 
-> [!WARNING]
-> Version **0.1.0** targets Blender 4.2. A test on **Blender 5.2.2** failed during Apply because the add-on uses numeric shader input positions. The operation can rename materials and change a value before it stops. Avoid running this version on a working scene in 5.2.2.
+## Comparison
+
+| Weight 0 | Weight 1 |
+| :---: | :---: |
+| ![Opaque robot shells](docs/opaque.jpg) | ![Softer highlights on the same three shells](docs/scatter.jpg) |
+
+The three painted shells share a radius of 0.5 on each axis for the second render, with Scale set to 0.65. The camera and lights stayed fixed. Both images were rendered in Cycles using Blender 5.2.2 LTS.
+
+**Version 0.1.1** looks up shader inputs by name. Earlier versions used numeric positions that changed in Blender 5.2.2.
 
 ## Install
 

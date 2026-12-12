@@ -7,8 +7,15 @@ Minecraft materyallerinde yüzey altı ışık saçılımını Blender’da tek 
 > [!IMPORTANT]
 > Önce sahnenin bir kopyasını kaydet. **Apply Texture Settings** seçili mesh nesnelerinin materyallerini işaretler. Ardından seçili olmayan nesneler de dahil, dosyadaki **tüm eşleşen materyalleri** günceller. Her kaydırıcı değişikliği aynı taramayı tekrarlar.
 
-> [!WARNING]
-> **0.1.0** sürümü Blender 4.2 için yazıldı. **Blender 5.2.2** testinde düğüm girişlerinin sırası değiştiği için uygulama işlemi hata verdi. Hata oluşmadan önce materyal adları ve bir giriş değeri değişebilir. 5.2.2’de bu sürümü asıl sahnende kullanma.
+## Görsel karşılaştırma
+
+| Weight 0 | Weight 1 |
+| :---: | :---: |
+| ![Robotların opak dış gövdeleri](docs/opaque.jpg) | ![Yüzey altı ışık saçılımı uygulandıktan sonra robotlar](docs/scatter.jpg) |
+
+İkinci görüntüde üç robotun renkli gövde materyallerine aynı ayarlar uygulandı. Üç Radius değeri de 0,5 ve Scale değeri 0,65 olarak ayarlandı. Kamera ve ışıklar sabit tutuldu. İki kare de Blender 5.2.2 LTS üzerinde Cycles ile alındı.
+
+**0.1.1 sürümü**, Blender 5.2.2’de sırası değişen düğüm girişlerini adlarına göre bulur.
 
 ## Kurulum
 
