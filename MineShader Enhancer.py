@@ -3,9 +3,9 @@ import bpy
 bl_info = {
     "name": "MineShader Minecraft Texture Editor",
     "author": "Baris.msi",
-    "version": (0, 1, 0),
+    "version": (0, 1, 1),
     "blender": (4, 2, 0),
-    "location": "View3D > Tool Shelf > MineShader",
+    "location": "3D Viewport > Sidebar > MineShader",
     "description": "Enhances Minecraft textures with improved subsurface settings.",
     "category": "Material",
 }
@@ -22,15 +22,15 @@ def rename_minecraft_materials(selected_objects):
 # Function to adjust Principled BSDF node settings with customizable weight, radius, and scale
 def adjust_principled_nodes(subsurface_weight, subsurface_radius_x, subsurface_radius_y, subsurface_radius_z, subsurface_scale):
     for mat in bpy.data.materials:
-        if mat.use_nodes and "minecraft" in mat.name.lower():
+        if mat.use_nodes and mat.node_tree and "minecraft" in mat.name.lower():
             for node in mat.node_tree.nodes:
                 if node.type == 'BSDF_PRINCIPLED':
                     # Update Subsurface Weight
-                    node.inputs[7].default_value = subsurface_weight
+                    node.inputs["Subsurface Weight"].default_value = subsurface_weight
                     # Update Subsurface Radius (X, Y, Z)
-                    node.inputs[8].default_value = (subsurface_radius_x, subsurface_radius_y, subsurface_radius_z)
+                    node.inputs["Subsurface Radius"].default_value = (subsurface_radius_x, subsurface_radius_y, subsurface_radius_z)
                     # Update Subsurface Scale
-                    node.inputs[9].default_value = subsurface_scale
+                    node.inputs["Subsurface Scale"].default_value = subsurface_scale
 
 # Update functions to automatically adjust properties on slider change
 def update_subsurface_weight(self, context):
@@ -74,7 +74,7 @@ class TextureEditOperator(bpy.types.Operator):
             context.scene.subsurface_radius_z,
             context.scene.subsurface_scale
         )
-        self.report({'INFO'}, "Principled BSDF settings applied for selected Minecraft textures")
+        self.report({'INFO'}, "Updated matching Minecraft materials in this file")
         return {'FINISHED'}
 
 # Panel class to add UI elements
